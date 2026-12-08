@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.2 on win32)" generated="2026-12-08T21:49:15.363669" rpa="false" schemaversion="5">
+<suite id="s1" name="Appointment System" source="C:\Users\Administrator\Desktop\tqa-fp-health-center\tests\robot\appointment_system.robot">
+<kw name="Open Clinic Application" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:15.716411" level="INFO">Opening browser 'Chrome' to base url 'file:///C:/Users/Administrator/Desktop/tqa-fp-health-center/app/index.html'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-08T21:49:15.716074" elapsed="1.655560"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.372085" elapsed="0.037919"/>
+</kw>
+<kw name="Set Selenium Implicit Wait" owner="SeleniumLibrary">
+<arg>5s</arg>
+<doc>Sets the implicit wait value used by Selenium.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.410271" elapsed="0.001286"/>
+</kw>
+<status status="PASS" start="2026-12-08T21:49:15.715132" elapsed="1.696574"/>
+</kw>
+<test id="s1-t1" name="TC-F01 Dashboard Navigation and Status Check" line="34">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.443188" level="INFO">Current page contains text 'Municipal Health &amp; Clinic Appointment System'.</msg>
+<arg>Municipal Health &amp; Clinic Appointment System</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.412542" elapsed="0.030778"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.453905" level="INFO">Current page contains text 'Registered Patients'.</msg>
+<arg>Registered Patients</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.443680" elapsed="0.010349"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.465841" level="INFO">Current page contains text 'Scheduled / Queue'.</msg>
+<arg>Scheduled / Queue</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.454387" elapsed="0.011586"/>
+</kw>
+<doc>Verify clinic dashboard header and key metric cards load</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-08T21:49:17.411826" elapsed="0.054518"/>
+</test>
+<test id="s1-t2" name="TC-F02 Reset Sample Data Action" line="41">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.468982" level="INFO">Clicking button 'xpath=//button[contains(text(),'Reset Sample Data')]'.</msg>
+<arg>xpath=//button[contains(text(),'Reset Sample Data')]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.468180" elapsed="0.095317"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.577652" level="INFO">Current page contains text 'Elena Reyes'.</msg>
+<arg>Elena Reyes</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.563976" elapsed="0.013943"/>
+</kw>
+<doc>Verify resetting clinic sample data</doc>
+<status status="PASS" start="2026-12-08T21:49:17.467048" elapsed="0.111340"/>
+</test>
+<test id="s1-t3" name="TC-F03 Register New Patient Record" line="46">
+<kw name="Register Patient">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.581862" level="INFO">Typing text 'Juana Dela Cruz' into text field 'css=input[placeholder*='Maria Santos']'.</msg>
+<arg>css=input[placeholder*='Maria Santos']</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.581358" elapsed="0.087548"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.669529" level="INFO">Sending key(s) ('05121995',) to css=input[type='date'] element.</msg>
+<msg time="2026-12-08T21:49:17.955971" level="INFO">Sending keys 05121995</msg>
+<arg>css=input[type='date']</arg>
+<arg>${dob}</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.669184" elapsed="0.306636"/>
+</kw>
+<kw name="Select From List By Label" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:17.976365" level="INFO">Selecting options from selection list 'css=select' by label Female.</msg>
+<arg>css=select</arg>
+<arg>${gender}</arg>
+<doc>Selects options from selection list ``locator`` by ``labels``.</doc>
+<status status="PASS" start="2026-12-08T21:49:17.976038" elapsed="0.081625"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.058414" level="INFO">Typing text '09171234567' into text field 'css=input[placeholder*='0917']'.</msg>
+<arg>css=input[placeholder*='0917']</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.057976" elapsed="0.058119"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.116958" level="INFO">Typing text 'Basak, Lapu-Lapu' into text field 'css=input[placeholder*='Barangay']'.</msg>
+<arg>css=input[placeholder*='Barangay']</arg>
+<arg>Basak, Lapu-Lapu</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.116502" elapsed="0.062348"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.179377" level="INFO">Clicking button 'xpath=//button[contains(text(),'Save Patient Record')]'.</msg>
+<arg>xpath=//button[contains(text(),'Save Patient Record')]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.179079" elapsed="0.061451"/>
+</kw>
+<arg>Juana Dela Cruz</arg>
+<arg>05121995</arg>
+<arg>Female</arg>
+<arg>09171234567</arg>
+<status status="PASS" start="2026-12-08T21:49:17.580764" elapsed="0.659925"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.251361" level="INFO">Current page contains text 'Juana Dela Cruz'.</msg>
+<arg>Juana Dela Cruz</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.241027" elapsed="0.010455"/>
+</kw>
+<doc>Register a new patient into the clinic system</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-08T21:49:17.579932" elapsed="0.671832"/>
+</test>
+<test id="s1-t4" name="TC-F04 Search Patient Queue" line="52">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.253645" level="INFO">Typing text 'Elena Reyes' into text field 'css=input[placeholder*='Search patient']'.</msg>
+<arg>css=input[placeholder*='Search patient']</arg>
+<arg>Elena Reyes</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.253326" elapsed="0.059176"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.322383" level="INFO">Current page contains text 'Elena Reyes'.</msg>
+<arg>Elena Reyes</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.312869" elapsed="0.009645"/>
+</kw>
+<doc>Filter appointment queue by patient name</doc>
+<status status="PASS" start="2026-12-08T21:49:18.252798" elapsed="0.070016"/>
+</test>
+<test id="s1-t5" name="TC-F05 Mark Queue Status Waiting" line="57">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.327646" level="INFO">Clicking button 'xpath=(//button[contains(text(),'Mark Waiting')])[1]'.</msg>
+<arg>xpath=(//button[contains(text(),'Mark Waiting')])[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.327371" elapsed="0.056607"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.398761" level="INFO">Current page contains text 'Waiting'.</msg>
+<arg>Waiting</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.384494" elapsed="0.014402"/>
+</kw>
+<doc>Advance appointment status to Waiting</doc>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-08T21:49:18.323851" elapsed="0.075341"/>
+</test>
+<test id="s1-t6" name="TC-F06 Mark Queue Status In Consultation" line="63">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.401457" level="INFO">Clicking button 'xpath=(//button[contains(text(),'Mark In Consultation')])[1]'.</msg>
+<arg>xpath=(//button[contains(text(),'Mark In Consultation')])[1]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.401151" elapsed="0.056973"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.468800" level="INFO">Current page contains text 'In Consultation'.</msg>
+<arg>In Consultation</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.458533" elapsed="0.010392"/>
+</kw>
+<doc>Advance waiting patient to consultation</doc>
+<status status="PASS" start="2026-12-08T21:49:18.400436" elapsed="0.068763"/>
+</test>
+<test id="s1-t7" name="TC-F07 Dispense Paracetamol Medicine" line="68">
+<kw name="Dispense Medicine Qty">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.471574" level="INFO">Typing text '2' into text field 'css=input[type='number']'.</msg>
+<arg>css=input[type='number']</arg>
+<arg>${qty}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.471234" elapsed="0.051872"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.523679" level="INFO">Clicking button 'xpath=//button[contains(text(),'Dispense')]'.</msg>
+<arg>xpath=//button[contains(text(),'Dispense')]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.523361" elapsed="0.052845"/>
+</kw>
+<arg>2</arg>
+<status status="PASS" start="2026-12-08T21:49:18.470824" elapsed="0.105513"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.587568" level="INFO">Current page contains text 'Dispensed'.</msg>
+<arg>Dispensed</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.576636" elapsed="0.011057"/>
+</kw>
+<doc>Dispense available stock of Paracetamol 500mg</doc>
+<status status="PASS" start="2026-12-08T21:49:18.470196" elapsed="0.117781"/>
+</test>
+<test id="s1-t8" name="TC-F08 Dispense Quantity Boundary Check" line="73">
+<kw name="Dispense Medicine Qty">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.590122" level="INFO">Typing text '1' into text field 'css=input[type='number']'.</msg>
+<arg>css=input[type='number']</arg>
+<arg>${qty}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.589845" elapsed="0.048958"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.639300" level="INFO">Clicking button 'xpath=//button[contains(text(),'Dispense')]'.</msg>
+<arg>xpath=//button[contains(text(),'Dispense')]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.639028" elapsed="0.050165"/>
+</kw>
+<arg>1</arg>
+<status status="PASS" start="2026-12-08T21:49:18.589508" elapsed="0.099818"/>
+</kw>
+<kw name="Dispense Medicine Qty">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.690286" level="INFO">Typing text '3' into text field 'css=input[type='number']'.</msg>
+<arg>css=input[type='number']</arg>
+<arg>${qty}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.690005" elapsed="0.048172"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.738696" level="INFO">Clicking button 'xpath=//button[contains(text(),'Dispense')]'.</msg>
+<arg>xpath=//button[contains(text(),'Dispense')]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.738411" elapsed="0.048750"/>
+</kw>
+<arg>3</arg>
+<status status="PASS" start="2026-12-08T21:49:18.689651" elapsed="0.097639"/>
+</kw>
+<kw name="Dispense Medicine Qty">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.788228" level="INFO">Typing text '5' into text field 'css=input[type='number']'.</msg>
+<arg>css=input[type='number']</arg>
+<arg>${qty}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.787952" elapsed="0.048305"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.836758" level="INFO">Clicking button 'xpath=//button[contains(text(),'Dispense')]'.</msg>
+<arg>xpath=//button[contains(text(),'Dispense')]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.836479" elapsed="0.050433"/>
+</kw>
+<arg>5</arg>
+<status status="PASS" start="2026-12-08T21:49:18.787608" elapsed="0.099435"/>
+</kw>
+<kw name="Dispense Medicine Qty">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.887992" level="INFO">Typing text '10' into text field 'css=input[type='number']'.</msg>
+<arg>css=input[type='number']</arg>
+<arg>${qty}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.887720" elapsed="0.046677"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-08T21:49:18.934867" level="INFO">Clicking button 'xpath=//button[contains(text(),'Dispense')]'.</msg>
+<arg>xpath=//button[contains(text(),'Dispense')]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.934605" elapsed="0.043601"/>
+</kw>
+<arg>10</arg>
+<status status="PASS" start="2026-12-08T21:49:18.887361" elapsed="0.091001"/>
+</kw>
+<doc>Data-driven test for medicine dispensing inputs</doc>
+<status status="PASS" start="2026-12-08T21:49:18.588957" elapsed="0.389675"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-08T21:49:18.980473" elapsed="2.149085"/>
+</kw>
+<doc>M5 Robot Framework UI Test Suite for Municipal Health &amp; Clinic System</doc>
+<status status="PASS" start="2026-12-08T21:49:15.365517" elapsed="5.764262"/>
+</suite>
+<statistics>
+<total>
+<stat pass="8" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Appointment System" id="s1" pass="8" fail="0" skip="0">Appointment System</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
