@@ -5,5 +5,5 @@
 | :--- | :--- | :--- | 
 Kyle Ramirez |@kyleramirez2002 | Test Lead & Manual/Non-Functional Tester |
 | Carl Andrew Tumulak | @carl-Tumulak | Automation/UI Tester |
-| Narin Sapanga| @jarinrobin726@gmail.com| API & Backend Tester|
+| Jarin Sapanga| @JARIN1430| API & Backend Tester|
 
