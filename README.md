@@ -5,5 +5,4 @@
 | :--- | :--- | :--- |
 | Kyle Matthew Ramirez | 
 Kyle Ramirez |@kyleramirez2002 | Test Lead & Manual/Non-Functional Tester |
-| Carl Andrew Tumulak |
-@ctumulak101 | Automation/UI Tester |
+| Carl Andrew Tumulak | @ctumulak101 | Automation/UI Tester |
