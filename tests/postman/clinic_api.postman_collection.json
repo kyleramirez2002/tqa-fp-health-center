@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "Municipal Health Clinic API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get Patients List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Patients array returned\", () => { pm.expect(body.patients).to.be.an(\"array\"); pm.expect(body.count).to.be.above(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Register Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Juana Dela Cruz\",\"sex\":\"Female\",\"phone\":\"09171234567\"}"
+        },
+        "url": "{{baseUrl}}/api/patients"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test(\"New patient created\", () => { pm.expect(body.patient.name).to.eql(\"Juana Dela Cruz\"); pm.expect(body.patient.status).to.eql(\"Scheduled\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Update Appointment Status to Waiting",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Waiting\"}"
+        },
+        "url": "{{baseUrl}}/api/appointments/1/status"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Status updated to Waiting\", () => { pm.expect(body.appointment.status).to.eql(\"Waiting\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Dispense Valid Medicine Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medicine\":\"Paracetamol 500mg\",\"quantity\":5}"
+        },
+        "url": "{{baseUrl}}/api/dispense"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Medicine dispensed and stock updated\", () => { pm.expect(body.message).to.eql(\"Dispensed\"); pm.expect(body.remaining_stock).to.eql(45); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Negative Test - Dispense Over Stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medicine\":\"Paracetamol 500mg\",\"quantity\":9999}"
+        },
+        "url": "{{baseUrl}}/api/dispense"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400 Bad Request\", () => pm.response.to.have.status(400));",
+              "const body = pm.response.json();",
+              "pm.test(\"Error message returned in body\", () => { pm.expect(body.error).to.include(\"Insufficient medicine stock\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
